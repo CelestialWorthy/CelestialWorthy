@@ -188,119 +188,32 @@
     color:var(--accent);
     line-height:1.5;
     max-width:340px;
+    margin-bottom:14px;
   }
-
-  /* BAGIAN BAWAH: KARTU PROFIL & DATA DIRI (FOTO KEDUA) */
-  .profile-box{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:18px;
-    overflow:hidden;
-  }
-  .banner{
-    height:110px;
-    background:linear-gradient(135deg,#241e12 0%,#141318 60%,#0a0a0d 100%);
-    background-size:cover;
-    background-position:center;
-    position:relative;
-    border-bottom:1px solid var(--line);
-  }
-
-  .identity-area{
-    padding:0 16px 16px;
-    position:relative;
-  }
-  .avatar-row{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    margin-top:-44px;
-    margin-bottom:10px;
-  }
-  .avatar-frame{
-    width:88px;height:88px;
-    border-radius:50%;
-    padding:3px;
-    background:var(--card);
-    flex-shrink:0;
-    position:relative;
-    margin-bottom:8px;
-    border:2px solid var(--accent);
-    box-shadow: 0 0 12px rgba(212,175,55,0.25);
-  }
-  .avatar-frame img{
-    width:100%;height:100%;
-    border-radius:50%;
-    object-fit:cover;
-    display:block;
-    background:#17171d;
-  }
-  .status-dot{
-    position:absolute;right:4px;bottom:4px;
-    width:16px;height:16px;border-radius:50%;
-    background:var(--accent);
-    border:3px solid var(--card);
-    animation: prDotPulse 2.4s ease-in-out infinite;
-  }
-
-  .status-bubble{
-    background:var(--card2);
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:6px 14px;
-    font-size:11px;
-    color:#e6dec8;
-    line-height:1.35;
-    margin-top:8px;
-    max-width:100%;
-    word-break:break-word;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-  }
-
-  .name-row{
-    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-  }
-  .display-name{
-    font:700 20px/1.2 'Space Grotesk',sans-serif;
-    color:var(--text);
-  }
-  .username-line{
-    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-    margin-top:3px;
-    font-size:13px;color:var(--accent);
-  }
-  .badge{
-    display:inline-flex;align-items:center;gap:4px;
-    background:var(--accent-soft);
-    color:var(--accent);
-    border:1px solid rgba(212,175,55,.32);
-    border-radius:7px;
-    padding:2px 8px;
-    font-size:11px;font-weight:700;
-  }
-
-  .edit-toggle-btn{
-    margin-top:14px;
+  .edit-toggle-hero{
     width:100%;
     padding:11px 14px;
     border:none;
     border-radius:11px;
     background:var(--btn);
     color:#0b0904;
-    font:700 13px/1 'DM Sans',sans-serif;
+    font:700 13px/1 'Space Grotesk',sans-serif;
     cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:7px;
+    letter-spacing:.5px;
   }
-  .edit-toggle-btn:hover{background:var(--btn-hover)}
+  .edit-toggle-hero:hover{background:var(--btn-hover)}
 
+  /* BAGIAN BAWAH: KOTAK DATA DIRI */
+  .profile-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+  }
   .subtabs{
     display:grid;grid-template-columns:repeat(3,1fr);
-    border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
-    margin-top:6px;
   }
   .subtab{
     padding:12px 8px;
@@ -323,11 +236,6 @@
     border-radius:13px;
     padding:13px 14px;
   }
-  .info-divider{
-    border:none;
-    border-top:1px dashed var(--line);
-    margin:10px 0;
-  }
   .info-label{
     font-size:11px;font-weight:700;letter-spacing:.6px;
     color:var(--accent);margin-bottom:4px;
@@ -338,6 +246,7 @@
     white-space:pre-wrap;word-break:break-word;
   }
 
+  /* PANEL EDIT */
   .edit-panel{
     display:none;
     background:var(--card);
@@ -395,33 +304,6 @@
   .archive-hero, .profile-box {
     animation: prFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .avatar-frame {
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .avatar-frame:hover {
-    transform: scale(1.04);
-  }
-  .edit-toggle-btn,
-  .btn-save,
-  .btn-cancel,
-  .btn-danger,
-  .icon-btn,
-  .subtab,
-  .hero-nav-btn {
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-  .edit-toggle-btn:active,
-  .btn-save:active,
-  .btn-cancel:active,
-  .btn-danger:active,
-  .icon-btn:active,
-  .subtab:active,
-  .hero-nav-btn:active {
-    transform: scale(0.96);
-  }
-  .tab-body .info-card {
-    animation: prFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
   .edit-panel {
     opacity: 0;
     transform: translateY(12px);
@@ -439,10 +321,6 @@
   @keyframes prFadeDown {
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes prDotPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
-    50% { box-shadow: 0 0 0 6px rgba(212, 175, 55, 0); }
   }
   @keyframes prOrbitGlow {
     0%, 100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.15); }
@@ -465,7 +343,7 @@
   </header>
 
   <main class="wrap">
-    <!-- BAGIAN ATAS: HERO ARCHIVE -->
+    <!-- BAGIAN ATAS: HERO ARCHIVE & 1 AVATAR UTAMA -->
     <section class="archive-hero">
       <div class="archive-meta-top">
         <span>EDISI ALCRAZHY // NO. 12</span>
@@ -475,7 +353,7 @@
 
       <div class="archive-title-wrap">
         <div class="archive-title">ARCHIVE</div>
-        <div class="archive-subtitle">zhuang fangyi</div>
+        <div class="archive-subtitle" id="pName">Adhitya Dhimas P.</div>
       </div>
 
       <div class="archive-role-bar">
@@ -483,8 +361,8 @@
         <span class="role-tagline">— — — 「 天堂里的缠绵 」 — — —</span>
       </div>
 
-      <p class="archive-desc">
-        DENGAN ESTETIKA HITAM &amp; EMAS ELEGAN.
+      <p class="archive-desc" id="pStatus">
+        ✦ ndas ku mumet
       </p>
 
       <div class="hero-nav-row">
@@ -498,33 +376,13 @@
         </div>
         <div class="hero-bracket-title">— — — 「 天堂里的缠绵 」 — — —</div>
         <div class="hero-quote">"Maaf Bila Kebanyakan File Di Web Ini Mengharuskan Untuk Di Download Terlebih Dahulu!"</div>
+        
+        <button type="button" class="edit-toggle-hero" id="toggleEditBtn" data-admin-only style="display:none">✎ Edit Bio, Avatar &amp; Banner</button>
       </div>
     </section>
 
-    <!-- BAGIAN BAWAH: KARTU PROFIL & DATA DIRI (PRESISI SEPERTI GAMBAR) -->
+    <!-- BAGIAN BAWAH: HANYA KOTAK DATA DIRI (TANPA KARTU PROFIL KEDUA) -->
     <section class="profile-box" id="profilPribadi">
-      <div class="banner" id="pBanner"></div>
-
-      <div class="identity-area">
-        <div class="avatar-row">
-          <div class="avatar-frame">
-            <img id="pAvatar" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop" alt="Avatar">
-            <span class="status-dot"></span>
-          </div>
-
-          <div class="name-row">
-            <h1 class="display-name" id="pName">Adhitya Dhimas P.</h1>
-          </div>
-          <div class="username-line">
-            <span id="pHandle">@gaselpiji3kg</span>
-            <span class="badge" id="pBadge">✦ Creator</span>
-          </div>
-          <div class="status-bubble" id="pStatus">✦ ndas ku mumet</div>
-        </div>
-
-        <button type="button" class="edit-toggle-btn" id="toggleEditBtn" data-admin-only style="display:none">✎ Edit Bio, Avatar &amp; Banner</button>
-      </div>
-
       <div class="subtabs" role="tablist">
         <button type="button" class="subtab active" data-tab="main">Data Diri</button>
         <button type="button" class="subtab" data-tab="activity">Activity</button>
@@ -562,14 +420,8 @@
         <input class="inp" id="fileAvatar" type="file" accept="image/png,image/jpeg">
       </div>
 
-      <div>
-        <label class="field-label" for="fileBanner">Upload Banner dari Galeri (PNG / JPG)</label>
-        <input class="inp" id="fileBanner" type="file" accept="image/png,image/jpeg">
-      </div>
-
       <div class="btn-row">
         <button type="button" class="btn-danger" id="btnResetAvatar">Hapus Avatar</button>
-        <button type="button" class="btn-danger" id="btnResetBanner">Hapus Banner</button>
       </div>
 
       <div>
@@ -578,28 +430,18 @@
       </div>
 
       <div>
-        <label class="field-label" for="inpHandle">Handle / Username</label>
-        <input class="inp" id="inpHandle" type="text" placeholder="@username">
-      </div>
-
-      <div>
         <label class="field-label" for="inpBadge">Badge</label>
         <input class="inp" id="inpBadge" type="text" placeholder="Contoh: ✦ Creator">
       </div>
 
       <div>
-        <label class="field-label" for="inpStatus">Status Bubble</label>
-        <input class="inp" id="inpStatus" type="text" placeholder="Status singkat di bawah profil">
+        <label class="field-label" for="inpStatus">Status / Tagline Singkat</label>
+        <input class="inp" id="inpStatus" type="text" placeholder="Status singkat...">
       </div>
 
       <div>
         <label class="field-label" for="inpAvatar">URL Foto Avatar (opsional)</label>
         <input class="inp" id="inpAvatar" type="text" placeholder="https://...">
-      </div>
-
-      <div>
-        <label class="field-label" for="inpBanner">URL Gambar Banner (opsional)</label>
-        <input class="inp" id="inpBanner" type="text" placeholder="https://...">
       </div>
 
       <div>
@@ -637,11 +479,9 @@
       const DEFAULT_AVATAR = "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop";
       const defaults = {
         name: "Adhitya Dhimas P.",
-        handle: "@gaselpiji3kg",
         badge: "✦ Creator",
         status: "✦ ndas ku mumet",
         avatar: "",
-        banner: "",
         bio: "Sek penting sadi",
         since: "Nov 19, 2026",
         note: "Catatan pribadi atau ide cepat berikutnya...",
@@ -690,8 +530,6 @@
 
       function render() {
         $("pName").textContent = profile.name || defaults.name;
-        $("pHandle").textContent = profile.handle || defaults.handle;
-        $("pBadge").textContent = profile.badge || defaults.badge;
         $("heroBadge").textContent = (profile.badge || "CREATOR").replace(/^✦\s*/, "").toUpperCase();
         $("pStatus").textContent = profile.status || defaults.status;
         $("pBio").textContent = profile.bio || defaults.bio;
@@ -699,21 +537,12 @@
         $("pWishlist").textContent = profile.wishlist || defaults.wishlist;
 
         const activeAvatar = profile.avatar || DEFAULT_AVATAR;
-        $("pAvatar").src = activeAvatar;
         $("heroAvatar").src = activeAvatar;
 
-        if (profile.banner) {
-          $("pBanner").style.backgroundImage = `url("${profile.banner.replace(/"/g, '&quot;')}")`;
-        } else {
-          $("pBanner").style.backgroundImage = "";
-        }
-
         $("inpName").value = profile.name || "";
-        $("inpHandle").value = profile.handle || "";
         $("inpBadge").value = profile.badge || "";
         $("inpStatus").value = profile.status || "";
         $("inpAvatar").value = profile.avatar || "";
-        $("inpBanner").value = profile.banner || "";
         $("inpBio").value = profile.bio || "";
         $("inpActivity").value = profile.activity || "";
         $("inpWishlist").value = profile.wishlist || "";
@@ -733,33 +562,12 @@
         });
       });
 
-      $("fileBanner").addEventListener("change", () => {
-        const f = $("fileBanner").files[0];
-        if (!f) return;
-        compressFile(f, 900, 0.8, dataUrl => {
-          profile.banner = dataUrl;
-          $("inpBanner").value = dataUrl;
-          persist();
-          render();
-          $("fileBanner").value = "";
-          showToast("Banner diperbarui!");
-        });
-      });
-
       $("btnResetAvatar").addEventListener("click", () => {
         profile.avatar = "";
         $("inpAvatar").value = "";
         persist();
         render();
         showToast("Avatar dikembalikan ke bawaan");
-      });
-
-      $("btnResetBanner").addEventListener("click", () => {
-        profile.banner = "";
-        $("inpBanner").value = "";
-        persist();
-        render();
-        showToast("Banner dikembalikan ke bawaan");
       });
 
       document.querySelectorAll(".subtab").forEach(btn => {
@@ -787,11 +595,9 @@
           profile = {
             ...profile,
             name: $("inpName").value.trim() || defaults.name,
-            handle: $("inpHandle").value.trim() || defaults.handle,
             badge: $("inpBadge").value.trim() || defaults.badge,
             status: $("inpStatus").value.trim() || defaults.status,
             avatar: $("inpAvatar").value.trim(),
-            banner: $("inpBanner").value.trim(),
             bio: $("inpBio").value.trim() || defaults.bio,
             activity: $("inpActivity").value.trim() || defaults.activity,
             wishlist: $("inpWishlist").value.trim() || defaults.wishlist
