@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
+<meta name="theme-color" content="#08080a">
 <title>Profil Pribadi - Alcrazhy</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#090b10;
-    --card:#11141c;
-    --card2:#171b26;
-    --line:#242a38;
-    --text:#eef1f6;
-    --muted:#9aa3b5;
-    --accent:#27e0a0;
-    --accent-soft:rgba(39,224,160,.14);
-    --btn:#4f6ef7;
-    --btn-hover:#5e7bff;
+    --bg:#08080a;
+    --card:#111115;
+    --card2:#18181f;
+    --line:#2b261d;
+    --text:#f5f2eb;
+    --muted:#9e9788;
+    --accent:#d4af37;
+    --accent-soft:rgba(212,175,55,.14);
+    --btn:#b89228;
+    --btn-hover:#cca433;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
@@ -25,7 +25,11 @@
     color:var(--text);
     font-family:'DM Sans',sans-serif;
     min-height:100vh;
-    padding-bottom:36px;
+    padding-bottom:44px;
+    background-image:
+      linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+    background-size:28px 28px;
   }
   a{color:inherit;text-decoration:none}
 
@@ -33,7 +37,7 @@
     position:sticky;top:0;z-index:20;
     display:flex;align-items:center;justify-content:space-between;
     padding:12px 16px;
-    background:rgba(9,11,16,.88);
+    background:rgba(8,8,10,.92);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
@@ -42,6 +46,7 @@
     display:grid;place-items:center;
     background:var(--card2);border:1px solid var(--line);
     font-size:16px;font-weight:700;cursor:pointer;
+    color:var(--accent);
   }
   .brand{
     font:700 15px/1 'Space Grotesk',sans-serif;
@@ -49,8 +54,140 @@
   }
   .brand span{color:var(--accent)}
 
-  .wrap{max-width:560px;margin:0 auto;padding:14px}
+  .wrap{max-width:560px;margin:0 auto;padding:14px;display:grid;gap:18px}
 
+  /* BAGIAN 1: KONSEP ARCHIVE / HERO (FOTO PERTAMA) */
+  .archive-hero{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px 16px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .archive-meta-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font:600 10px/1.2 'Space Grotesk',monospace;
+    letter-spacing:1.2px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .archive-title-wrap{
+    text-align:center;
+    margin-bottom:12px;
+  }
+  .archive-title{
+    font:700 34px/1 'Space Grotesk',sans-serif;
+    letter-spacing:4px;
+    color:var(--accent);
+  }
+  .archive-subtitle{
+    font-size:14px;
+    font-style:italic;
+    color:var(--text);
+    margin-top:2px;
+  }
+  .archive-role-bar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0 12px;
+    padding:6px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .role-pill{
+    background:var(--accent);
+    color:#0b0904;
+    font:700 11px/1 'Space Grotesk',sans-serif;
+    padding:5px 10px;
+    border-radius:6px;
+    letter-spacing:1px;
+  }
+  .role-tagline{
+    font-size:12px;
+    color:var(--accent);
+    letter-spacing:.5px;
+  }
+  .archive-desc{
+    font-size:12px;
+    line-height:1.6;
+    color:var(--muted);
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .hero-nav-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .hero-nav-btn{
+    padding:11px 10px;
+    border-radius:10px;
+    text-align:center;
+    font:700 12px/1 'Space Grotesk',sans-serif;
+    letter-spacing:.8px;
+    border:1px solid var(--line);
+    background:var(--card2);
+    color:var(--text);
+    cursor:pointer;
+  }
+  .hero-nav-btn.primary{
+    background:var(--accent);
+    color:#0b0904;
+    border-color:var(--accent);
+  }
+  .hero-centerpiece{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:6px 0 4px;
+  }
+  .hero-orbit{
+    width:154px;
+    height:154px;
+    border-radius:50%;
+    padding:8px;
+    border:1px solid rgba(212,175,55,.45);
+    display:grid;
+    place-items:center;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .hero-orbit::before{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    border-radius:50%;
+    border:1px dashed rgba(212,175,55,.28);
+  }
+  .hero-orbit img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--accent);
+    background:#17171d;
+  }
+  .hero-bracket-title{
+    font:700 16px/1.3 'Space Grotesk',sans-serif;
+    color:var(--text);
+    letter-spacing:1.5px;
+    margin-bottom:6px;
+  }
+  .hero-quote{
+    font-size:12px;
+    color:var(--accent);
+    line-height:1.5;
+    max-width:340px;
+  }
+
+  /* BAGIAN 2: DATA DIRI & PROFIL PRIBADI (FOTO KEDUA) */
   .profile-box{
     background:var(--card);
     border:1px solid var(--line);
@@ -58,11 +195,12 @@
     overflow:hidden;
   }
   .banner{
-    height:126px;
-    background:linear-gradient(135deg,#2b213a 0%,#16242b 55%,#101622 100%);
+    height:132px;
+    background:linear-gradient(135deg,#241e12 0%,#141318 60%,#0a0a0d 100%);
     background-size:cover;
     background-position:center;
     position:relative;
+    border-bottom:1px solid var(--line);
   }
 
   .identity-area{
@@ -71,29 +209,32 @@
   }
   .avatar-row{
     display:flex;
-    align-items:flex-end;
-    gap:12px;
-    margin-top:-42px;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    margin-top:-44px;
     margin-bottom:10px;
   }
   .avatar-frame{
-    width:84px;height:84px;
+    width:88px;height:88px;
     border-radius:50%;
-    padding:4px;
-    background:var(--card);
+    padding:3px;
+    background:var(--accent);
     flex-shrink:0;
     position:relative;
+    margin-bottom:10px;
   }
   .avatar-frame img{
     width:100%;height:100%;
     border-radius:50%;
     object-fit:cover;
     display:block;
-    background:#1d2230;
+    background:#17171d;
+    border:2px solid var(--card);
   }
   .status-dot{
     position:absolute;right:4px;bottom:4px;
-    width:18px;height:18px;border-radius:50%;
+    width:16px;height:16px;border-radius:50%;
     background:var(--accent);
     border:3px solid var(--card);
   }
@@ -101,32 +242,33 @@
   .status-bubble{
     background:var(--card2);
     border:1px solid var(--line);
-    border-radius:14px;
-    padding:8px 12px;
+    border-radius:12px;
+    padding:6px 12px;
     font-size:12px;
-    color:#dce2ee;
+    color:#e6dec8;
     line-height:1.35;
-    margin-bottom:6px;
+    margin-top:8px;
     max-width:100%;
     word-break:break-word;
   }
 
   .name-row{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
   }
   .display-name{
     font:700 22px/1.2 'Space Grotesk',sans-serif;
+    color:var(--text);
   }
   .username-line{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
     margin-top:4px;
-    font-size:13px;color:var(--muted);
+    font-size:13px;color:var(--accent);
   }
   .badge{
     display:inline-flex;align-items:center;gap:4px;
     background:var(--accent-soft);
     color:var(--accent);
-    border:1px solid rgba(39,224,160,.28);
+    border:1px solid rgba(212,175,55,.32);
     border-radius:7px;
     padding:2px 8px;
     font-size:11px;font-weight:700;
@@ -139,7 +281,7 @@
     border:none;
     border-radius:11px;
     background:var(--btn);
-    color:#fff;
+    color:#0b0904;
     font:700 13px/1 'DM Sans',sans-serif;
     cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:7px;
@@ -148,8 +290,9 @@
 
   .subtabs{
     display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
-    margin-top:14px;
+    margin-top:6px;
   }
   .subtab{
     padding:12px 8px;
@@ -159,22 +302,28 @@
     cursor:pointer;
     position:relative;
   }
-  .subtab.active{color:var(--text)}
+  .subtab.active{color:var(--accent)}
   .subtab.active::after{
     content:"";position:absolute;left:18%;right:18%;bottom:0;
     height:2px;background:var(--accent);border-radius:2px;
   }
 
-  .tab-body{padding:16px;display:grid;gap:14px}
+  .tab-body{padding:16px;display:grid;gap:12px}
   .info-card{
     background:var(--card2);
     border:1px solid var(--line);
     border-radius:13px;
     padding:13px 14px;
   }
+  .info-divider{
+    border:none;
+    border-top:1px dashed var(--line);
+    margin:10px 0;
+  }
   .info-label{
-    font-size:11px;font-weight:700;letter-spacing:.4px;
-    color:var(--muted);margin-bottom:6px;
+    font-size:11px;font-weight:700;letter-spacing:.6px;
+    color:var(--accent);margin-bottom:4px;
+    text-transform:uppercase;
   }
   .info-value{
     font-size:14px;line-height:1.6;color:var(--text);
@@ -183,7 +332,6 @@
 
   .edit-panel{
     display:none;
-    margin-top:14px;
     background:var(--card);
     border:1px solid var(--line);
     border-radius:16px;
@@ -192,6 +340,7 @@
   .edit-panel.open{display:grid;gap:11px}
   .edit-panel h3{
     font:700 16px/1.2 'Space Grotesk',sans-serif;
+    color:var(--accent);
     margin-bottom:2px;
   }
   .field-label{font-size:12px;color:var(--muted);margin-bottom:4px;display:block}
@@ -208,7 +357,7 @@
   .btn-row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
   .btn-save{
     flex:1;padding:10px 14px;border:none;border-radius:10px;
-    background:var(--accent);color:#06120d;
+    background:var(--accent);color:#0b0904;
     font:700 13px/1 'DM Sans',sans-serif;cursor:pointer;
   }
   .btn-cancel{
@@ -219,14 +368,14 @@
   }
   .btn-danger{
     padding:10px 14px;border-radius:10px;
-    background:#24171a;color:#ff6b6b;
-    border:1px solid #4c262c;
+    background:#1f1616;color:#e07a7a;
+    border:1px solid #3d2424;
     font:700 12px/1 'DM Sans',sans-serif;cursor:pointer;
   }
 
   .toast{
     position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);
-    background:#192231;color:var(--text);border:1px solid var(--accent);
+    background:#171510;color:var(--text);border:1px solid var(--accent);
     padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;
     opacity:0;pointer-events:none;transition:.22s ease;z-index:50;
   }
@@ -235,51 +384,41 @@
   .topbar {
     animation: prFadeDown 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-
-  .profile-box {
+  .archive-hero, .profile-box {
     animation: prFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-
   .avatar-frame {
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-
   .avatar-frame:hover {
     transform: scale(1.04);
   }
-
-  .status-dot {
-    animation: prDotPulse 2.4s ease-in-out infinite;
-  }
-
   .edit-toggle-btn,
   .btn-save,
   .btn-cancel,
   .btn-danger,
   .icon-btn,
-  .subtab {
+  .subtab,
+  .hero-nav-btn {
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
-
   .edit-toggle-btn:active,
   .btn-save:active,
   .btn-cancel:active,
   .btn-danger:active,
   .icon-btn:active,
-  .subtab:active {
+  .subtab:active,
+  .hero-nav-btn:active {
     transform: scale(0.96);
   }
-
   .tab-body .info-card {
     animation: prFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-
   .edit-panel {
     opacity: 0;
     transform: translateY(12px);
     transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
   .edit-panel.open {
     opacity: 1;
     transform: translateY(0);
@@ -289,17 +428,10 @@
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes prFadeDown {
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  @keyframes prDotPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(39, 224, 160, 0.55); }
-    50% { box-shadow: 0 0 0 6px rgba(39, 224, 160, 0); }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -312,12 +444,49 @@
 <body>
   <header class="topbar">
     <a class="icon-btn" href="index.html" title="Kembali">←</a>
-    <div class="brand">PROFIL<span>.</span></div>
+    <div class="brand">ARCHIVE<span>.</span></div>
     <a class="icon-btn" href="tambah-konten.html" title="Tambah Konten" data-admin-only style="display:none">＋</a>
   </header>
 
   <main class="wrap">
-    <section class="profile-box">
+    <!-- BAGIAN 1: KONSEP ARCHIVE / HERO (FOTO PERTAMA) -->
+    <section class="archive-hero">
+      <div class="archive-meta-top">
+        <span>EDISI ALCRAZHY // NO. 12</span>
+        <span>BY ALCRAZHY</span>
+        <span>2026-11-18</span>
+      </div>
+
+      <div class="archive-title-wrap">
+        <div class="archive-title">ARCHIVE</div>
+        <div class="archive-subtitle">zhuang fangyi</div>
+      </div>
+
+      <div class="archive-role-bar">
+        <span class="role-pill" id="heroBadge">CREATOR</span>
+        <span class="role-tagline">— — — 「 天堂里的缠绵 」 — — —</span>
+      </div>
+
+      <p class="archive-desc">
+        EKSPLORASI DESAIN DIGITAL &amp; PENGEMBANGAN WEB INTERAKTIF DENGAN ESTETIKA HITAM &amp; EMAS ELEGAN.
+      </p>
+
+      <div class="hero-nav-row">
+        <a class="hero-nav-btn primary" href="index.html">BERANDA &amp; PROJECT</a>
+        <a class="hero-nav-btn" href="#profilPribadi">PROFIL PRIBADI</a>
+      </div>
+
+      <div class="hero-centerpiece">
+        <div class="hero-orbit">
+          <img id="heroAvatar" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop" alt="Avatar Utama">
+        </div>
+        <div class="hero-bracket-title">— — — 「 天堂里的缠绵 」 — — —</div>
+        <div class="hero-quote">"Maaf Bila Kebanyakan File Di Web Ini Mengharuskan Untuk Di Download Terlebih Dahulu!"</div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: PROFIL PRIBADI & DATA DIRI (FOTO KEDUA) -->
+    <section class="profile-box" id="profilPribadi">
       <div class="banner" id="pBanner"></div>
 
       <div class="identity-area">
@@ -326,29 +495,41 @@
             <img id="pAvatar" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop" alt="Avatar">
             <span class="status-dot"></span>
           </div>
+
+          <div class="name-row">
+            <h1 class="display-name" id="pName">「 Arizaqhi M. 」</h1>
+          </div>
+          <div class="username-line">
+            <span id="pHandle">@ZhuangFangyi7</span>
+            <span class="badge" id="pBadge">✦ Creator</span>
+          </div>
           <div class="status-bubble" id="pStatus">✦ Sedang merancang cerita &amp; dunia...</div>
         </div>
 
-        <div class="name-row">
-          <h1 class="display-name" id="pName">Reyken</h1>
-        </div>
-        <div class="username-line">
-          <span id="pHandle">@reyken.archive</span>
-          <span class="badge" id="pBadge">✦ Creator</span>
-        </div>
-        <button type="button" class="edit-toggle-btn" id="toggleEditBtn">✎ Edit Profile</button>
+        <button type="button" class="edit-toggle-btn" id="toggleEditBtn" data-admin-only style="display:none">✎ Edit Bio, Avatar &amp; Banner</button>
       </div>
 
       <div class="subtabs" role="tablist">
-        <button type="button" class="subtab active" data-tab="main">Main</button>
+        <button type="button" class="subtab active" data-tab="main">Data Diri</button>
         <button type="button" class="subtab" data-tab="activity">Activity</button>
         <button type="button" class="subtab" data-tab="wishlist">Wishlist</button>
       </div>
 
       <div class="tab-body" id="tabMain">
         <div class="info-card">
-          <div class="info-label">ABOUT ME</div>
-          <div class="info-value" id="pBio">Menulis kisah gelap, membangun semesta, dan mengutak-atik antarmuka.</div>
+          <div class="info-label">TENTANG SAYA</div>
+          <div class="info-value" id="pBio">YouTube — @Tugasbrok /// Whatsapp — 0888-0390-4393 /// Roblox — @XcYeet_li</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">LOKASI</div>
+          <div class="info-value" id="pLocation">Indonesia, Jawa Tengah</div>
+          <hr class="info-divider">
+          <div class="info-label">SEKOLAH</div>
+          <div class="info-value" id="pSchool">SMK Negeri 5 Sukoharjo</div>
+          <hr class="info-divider">
+          <div class="info-label">KEAHLIAN / JURUSAN</div>
+          <div class="info-value" id="pSkills">UI Designer /// Canva Commissioner /// Computer Engineering</div>
         </div>
 
         <div class="info-card">
@@ -412,7 +593,7 @@
 
       <div>
         <label class="field-label" for="inpStatus">Status Bubble</label>
-        <input class="inp" id="inpStatus" type="text" placeholder="Status singkat di sebelah avatar">
+        <input class="inp" id="inpStatus" type="text" placeholder="Status singkat di bawah profil">
       </div>
 
       <div>
@@ -426,8 +607,23 @@
       </div>
 
       <div>
-        <label class="field-label" for="inpBio">About Me / Bio</label>
-        <textarea class="ta" id="inpBio" placeholder="Tulis bio singkat..."></textarea>
+        <label class="field-label" for="inpBio">Tentang Saya / Kontak</label>
+        <textarea class="ta" id="inpBio" placeholder="YouTube / Whatsapp / Roblox..."></textarea>
+      </div>
+
+      <div>
+        <label class="field-label" for="inpLocation">Lokasi</label>
+        <input class="inp" id="inpLocation" type="text" placeholder="Indonesia, Jawa Tengah">
+      </div>
+
+      <div>
+        <label class="field-label" for="inpSchool">Sekolah</label>
+        <input class="inp" id="inpSchool" type="text" placeholder="Nama sekolah">
+      </div>
+
+      <div>
+        <label class="field-label" for="inpSkills">Keahlian / Jurusan</label>
+        <input class="inp" id="inpSkills" type="text" placeholder="UI Designer /// Computer Engineering">
       </div>
 
       <div>
@@ -454,20 +650,21 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="github_storage.js?v=11"></script>
-  <script type="module" src="firebase-auth.js?v=11"></script>
   <script>
     (function(){
       const KEY = "alcrazhyUserProfile";
       const DEFAULT_AVATAR = "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop";
       const defaults = {
-        name: "Reyken",
-        handle: "@reyken.archive",
+        name: "「 Arizaqhi M. 」",
+        handle: "@ZhuangFangyi7",
         badge: "✦ Creator",
         status: "✦ Sedang merancang cerita & dunia...",
         avatar: "",
         banner: "",
-        bio: "Menulis kisah gelap, membangun semesta, dan mengutak-atik antarmuka.",
+        bio: "YouTube — @Tugasbrok /// Whatsapp — 0888-0390-4393 /// Roblox — @XcYeet_li",
+        location: "Indonesia, Jawa Tengah",
+        school: "SMK Negeri 5 Sukoharjo",
+        skills: "UI Designer /// Canva Commissioner /// Computer Engineering",
         since: "Nov 19, 2026",
         note: "Catatan pribadi atau ide cepat berikutnya...",
         activity: "Fokus merapikan profil, galeri media, dan editor konten.",
@@ -485,7 +682,7 @@
         const t = $("toast");
         t.textContent = msg;
         t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2400);
+        setTimeout(() => t.classList.remove("show"), 2000);
       }
 
       function persist() {
@@ -517,14 +714,20 @@
         $("pName").textContent = profile.name || defaults.name;
         $("pHandle").textContent = profile.handle || defaults.handle;
         $("pBadge").textContent = profile.badge || defaults.badge;
+        $("heroBadge").textContent = (profile.badge || "CREATOR").replace(/^✦\s*/, "").toUpperCase();
         $("pStatus").textContent = profile.status || defaults.status;
         $("pBio").textContent = profile.bio || defaults.bio;
+        $("pLocation").textContent = profile.location || defaults.location;
+        $("pSchool").textContent = profile.school || defaults.school;
+        $("pSkills").textContent = profile.skills || defaults.skills;
         $("pSince").textContent = profile.since || defaults.since;
         $("pNote").textContent = profile.note || defaults.note;
         $("pActivity").textContent = profile.activity || defaults.activity;
         $("pWishlist").textContent = profile.wishlist || defaults.wishlist;
 
-        $("pAvatar").src = profile.avatar || DEFAULT_AVATAR;
+        const activeAvatar = profile.avatar || DEFAULT_AVATAR;
+        $("pAvatar").src = activeAvatar;
+        $("heroAvatar").src = activeAvatar;
 
         if (profile.banner) {
           $("pBanner").style.backgroundImage = `url("${profile.banner.replace(/"/g, '&quot;')}")`;
@@ -539,6 +742,9 @@
         $("inpAvatar").value = profile.avatar || "";
         $("inpBanner").value = profile.banner || "";
         $("inpBio").value = profile.bio || "";
+        $("inpLocation").value = profile.location || "";
+        $("inpSchool").value = profile.school || "";
+        $("inpSkills").value = profile.skills || "";
         $("inpActivity").value = profile.activity || "";
         $("inpWishlist").value = profile.wishlist || "";
         $("inpNote").value = profile.note || "";
@@ -597,14 +803,7 @@
         });
       });
 
-      $("toggleEditBtn").addEventListener("click", async () => {
-        if (window.AlcrazhyAuth && typeof window.AlcrazhyAuth.requireAdminLogin === "function") {
-          const ok = await window.AlcrazhyAuth.requireAdminLogin();
-          if (!ok) {
-            showToast("Login admin diperlukan untuk mengedit profil.");
-            return;
-          }
-        }
+      $("toggleEditBtn").addEventListener("click", () => {
         $("editPanel").classList.toggle("open");
       });
 
@@ -614,71 +813,54 @@
       });
 
       $("btnSave").addEventListener("click", async () => {
-        if (window.AlcrazhyAuth && typeof window.AlcrazhyAuth.requireAdminLogin === "function") {
-          const okLogin = await window.AlcrazhyAuth.requireAdminLogin();
-          if (!okLogin) {
-            showToast("Login admin dibatalkan.");
-            return;
+        const applyUpdate = async () => {
+          profile = {
+            ...profile,
+            name: $("inpName").value.trim() || defaults.name,
+            handle: $("inpHandle").value.trim() || defaults.handle,
+            badge: $("inpBadge").value.trim() || defaults.badge,
+            status: $("inpStatus").value.trim() || defaults.status,
+            avatar: $("inpAvatar").value.trim(),
+            banner: $("inpBanner").value.trim(),
+            bio: $("inpBio").value.trim() || defaults.bio,
+            location: $("inpLocation").value.trim() || defaults.location,
+            school: $("inpSchool").value.trim() || defaults.school,
+            skills: $("inpSkills").value.trim() || defaults.skills,
+            note: $("inpNote").value.trim() || defaults.note,
+            activity: $("inpActivity").value.trim() || defaults.activity,
+            wishlist: $("inpWishlist").value.trim() || defaults.wishlist
+          };
+          if (window.AlcrazhyGitHub) {
+            await window.AlcrazhyGitHub.saveProfileData(profile, "Update profil pribadi");
+          } else {
+            persist();
           }
-        }
-
-        profile = {
-          ...profile,
-          name: $("inpName").value.trim() || defaults.name,
-          handle: $("inpHandle").value.trim() || defaults.handle,
-          badge: $("inpBadge").value.trim() || defaults.badge,
-          status: $("inpStatus").value.trim() || defaults.status,
-          avatar: $("inpAvatar").value.trim(),
-          banner: $("inpBanner").value.trim(),
-          bio: $("inpBio").value.trim() || defaults.bio,
-          note: $("inpNote").value.trim() || defaults.note,
-          activity: $("inpActivity").value.trim() || defaults.activity,
-          wishlist: $("inpWishlist").value.trim() || defaults.wishlist
+          render();
+          $("editPanel").classList.remove("open");
+          showToast("Profil pribadi disimpan!");
         };
 
-        persist();
-        render();
-
-        if (window.AlcrazhyGitHub && typeof window.AlcrazhyGitHub.saveProfileData === "function") {
-          try {
-            await window.AlcrazhyGitHub.saveProfileData(profile, "Update profil pribadi");
-            $("editPanel").classList.remove("open");
-            showToast("Profil pribadi disimpan ke GitHub!");
-          } catch (err) {
-            console.error(err);
-            showToast("Gagal ke GitHub: " + (err?.message || err));
-          }
+        if (typeof adminCommit === "function") {
+          await adminCommit(applyUpdate);
         } else {
-          $("editPanel").classList.remove("open");
-          showToast("Tersimpan lokal saja.");
-        }
-      });
-
-      window.addEventListener("alcrazhy:auth-change", (e) => {
-        if (!e.detail?.user) {
-          const panel = $("editPanel");
-          if (panel) panel.classList.remove("open");
+          await applyUpdate();
         }
       });
 
       render();
-
-      (async () => {
-        if (!window.AlcrazhyGitHub || typeof window.AlcrazhyGitHub.syncFromGitHub !== "function") return;
-        try {
-          const prevRaw = localStorage.getItem(KEY) || "";
-          const res = await window.AlcrazhyGitHub.syncFromGitHub();
-          if (res && res.profile && typeof res.profile === "object") {
-            const nextRaw = JSON.stringify(res.profile);
-            localStorage.setItem(KEY, nextRaw);
-            if (prevRaw !== nextRaw) {
-              profile = { ...defaults, ...res.profile };
-              render();
-            }
-          }
-        } catch (_) {}
-      })();
     })();
   </script>
+  
+  <script type="module" src="firebase-auth.js"></script>
+  <script src="github_storage.js"></script>
+  <script>
+    window.addEventListener("alcrazhy:auth-change", (e) => {
+      if (!e.detail?.user) {
+        const panel = document.getElementById("editPanel");
+        if (panel) panel.classList.remove("open");
+      }
+    });
+  </script>
+
 </body>
 </html>
