@@ -177,18 +177,13 @@
     border:2px solid var(--accent);
     background:#17171d;
   }
-  .hero-bracket-title{
-    font:700 14px/1.3 'Space Grotesk',sans-serif;
-    color:var(--text);
-    letter-spacing:1.5px;
-    margin-bottom:6px;
-  }
   .hero-quote{
     font-size:12px;
     color:var(--accent);
     line-height:1.5;
     max-width:340px;
     margin-bottom:14px;
+    text-align:center;
   }
   .edit-toggle-hero{
     width:100%;
@@ -210,31 +205,20 @@
     border:1px solid var(--line);
     border-radius:18px;
     overflow:hidden;
+    padding:16px;
+    display:grid;
+    gap:12px;
   }
-  .subtabs{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    border-bottom:1px solid var(--line);
-  }
-  .subtab{
-    padding:12px 8px;
-    background:none;border:none;
-    color:var(--muted);
-    font:700 13px/1 'DM Sans',sans-serif;
-    cursor:pointer;
-    position:relative;
-  }
-  .subtab.active{color:var(--accent)}
-  .subtab.active::after{
-    content:"";position:absolute;left:18%;right:18%;bottom:0;
-    height:2px;background:var(--accent);border-radius:2px;
-  }
-
-  .tab-body{padding:16px;display:grid;gap:12px}
   .info-card{
     background:var(--card2);
     border:1px solid var(--line);
     border-radius:13px;
     padding:13px 14px;
+  }
+  .info-divider{
+    border:none;
+    border-top:1px dashed var(--line);
+    margin:10px 0;
   }
   .info-label{
     font-size:11px;font-weight:700;letter-spacing:.6px;
@@ -343,7 +327,7 @@
   </header>
 
   <main class="wrap">
-    <!-- BAGIAN ATAS: HERO ARCHIVE & 1 AVATAR UTAMA -->
+    <!-- BAGIAN ATAS: HERO ARCHIVE -->
     <section class="archive-hero">
       <div class="archive-meta-top">
         <span>EDISI ALCRAZHY // NO. 12</span>
@@ -353,7 +337,7 @@
 
       <div class="archive-title-wrap">
         <div class="archive-title">ARCHIVE</div>
-        <div class="archive-subtitle" id="pName">Adhitya Dhimas P.</div>
+        <div class="archive-subtitle" id="pName">「 Arizaqhi M. 」</div>
       </div>
 
       <div class="archive-role-bar">
@@ -361,8 +345,8 @@
         <span class="role-tagline">— — — 「 天堂里的缠绵 」 — — —</span>
       </div>
 
-      <p class="archive-desc" id="pStatus">
-        ✦ ndas ku mumet
+      <p class="archive-desc" id="pHandle">
+        @ZhuangFangyi7
       </p>
 
       <div class="hero-nav-row">
@@ -374,40 +358,28 @@
         <div class="hero-orbit">
           <img id="heroAvatar" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop" alt="Avatar Utama">
         </div>
-        <div class="hero-bracket-title">— — — 「 天堂里的缠绵 」 — — —</div>
-        <div class="hero-quote">"Maaf Bila Kebanyakan File Di Web Ini Mengharuskan Untuk Di Download Terlebih Dahulu!"</div>
+        <div class="hero-quote" id="pStatus">opo tak antem ndase wae yo, ben cah e sadar nek tak cintai</div>
         
         <button type="button" class="edit-toggle-hero" id="toggleEditBtn" data-admin-only style="display:none">✎ Edit Bio, Avatar &amp; Banner</button>
       </div>
     </section>
 
-    <!-- BAGIAN BAWAH: HANYA KOTAK DATA DIRI (TANPA KARTU PROFIL KEDUA) -->
+    <!-- BAGIAN BAWAH: KOTAK DATA DIRI (SESUAI GAMBAR) -->
     <section class="profile-box" id="profilPribadi">
-      <div class="subtabs" role="tablist">
-        <button type="button" class="subtab active" data-tab="main">Data Diri</button>
-        <button type="button" class="subtab" data-tab="activity">Activity</button>
-        <button type="button" class="subtab" data-tab="wishlist">Wishlist</button>
+      <div class="info-card">
+        <div class="info-label">TENTANG SAYA</div>
+        <div class="info-value" id="pBio">YouTube — @Tugasbrok /// Whatsapp — 0888-0390-4393 /// Roblox — @XcYeet_li</div>
       </div>
 
-      <div class="tab-body" id="tabMain">
-        <div class="info-card">
-          <div class="info-label">TENTANG SAYA</div>
-          <div class="info-value" id="pBio">Sek penting sadi</div>
-        </div>
-      </div>
-
-      <div class="tab-body" id="tabActivity" style="display:none">
-        <div class="info-card">
-          <div class="info-label">RECENT ACTIVITY</div>
-          <div class="info-value" id="pActivity">Fokus merapikan profil, galeri media, dan editor konten.</div>
-        </div>
-      </div>
-
-      <div class="tab-body" id="tabWishlist" style="display:none">
-        <div class="info-card">
-          <div class="info-label">WISHLIST &amp; GOALS</div>
-          <div class="info-value" id="pWishlist">Menyelesaikan bab lanjutan dan menyempurnakan fitur komunitas.</div>
-        </div>
+      <div class="info-card">
+        <div class="info-label">LOKASI</div>
+        <div class="info-value" id="pLocation">Indonesia, Jawa Tengah</div>
+        <hr class="info-divider">
+        <div class="info-label">SEKOLAH</div>
+        <div class="info-value" id="pSchool">SMK Negeri 5 Sukoharjo</div>
+        <hr class="info-divider">
+        <div class="info-label">KEAHLIAN / JURUSAN</div>
+        <div class="info-value" id="pSkills">UI Designer /// Canva Commissioner /// Computer Engineering</div>
       </div>
     </section>
 
@@ -430,13 +402,18 @@
       </div>
 
       <div>
+        <label class="field-label" for="inpHandle">Handle / Username</label>
+        <input class="inp" id="inpHandle" type="text" placeholder="@username">
+      </div>
+
+      <div>
         <label class="field-label" for="inpBadge">Badge</label>
         <input class="inp" id="inpBadge" type="text" placeholder="Contoh: ✦ Creator">
       </div>
 
       <div>
-        <label class="field-label" for="inpStatus">Status / Tagline Singkat</label>
-        <input class="inp" id="inpStatus" type="text" placeholder="Status singkat...">
+        <label class="field-label" for="inpStatus">Status / Teks di Bawah Avatar</label>
+        <input class="inp" id="inpStatus" type="text" placeholder="Teks status...">
       </div>
 
       <div>
@@ -445,23 +422,23 @@
       </div>
 
       <div>
-        <label class="field-label" for="inpBio">Tentang Saya / Bio</label>
-        <textarea class="ta" id="inpBio" placeholder="Tulis bio singkat..."></textarea>
+        <label class="field-label" for="inpBio">Tentang Saya / Kontak</label>
+        <textarea class="ta" id="inpBio" placeholder="YouTube / Whatsapp / Roblox..."></textarea>
       </div>
 
       <div>
-        <label class="field-label" for="inpActivity">Activity</label>
-        <textarea class="ta" id="inpActivity" placeholder="Aktivitas terkini..."></textarea>
+        <label class="field-label" for="inpLocation">Lokasi</label>
+        <input class="inp" id="inpLocation" type="text" placeholder="Indonesia, Jawa Tengah">
       </div>
 
       <div>
-        <label class="field-label" for="inpWishlist">Wishlist</label>
-        <textarea class="ta" id="inpWishlist" placeholder="Daftar target atau keinginan..."></textarea>
+        <label class="field-label" for="inpSchool">Sekolah</label>
+        <input class="inp" id="inpSchool" type="text" placeholder="Nama sekolah...">
       </div>
 
       <div>
-        <label class="field-label" for="inpNote">Note (Catatan Pribadi)</label>
-        <textarea class="ta" id="inpNote" placeholder="Catatan pribadi..."></textarea>
+        <label class="field-label" for="inpSkills">Keahlian / Jurusan</label>
+        <input class="inp" id="inpSkills" type="text" placeholder="UI Designer /// Computer Engineering">
       </div>
 
       <div class="btn-row">
@@ -478,15 +455,15 @@
       const KEY = "alcrazhyUserProfile";
       const DEFAULT_AVATAR = "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=300&h=300&fit=crop";
       const defaults = {
-        name: "Adhitya Dhimas P.",
+        name: "「 Arizaqhi M. 」",
+        handle: "@ZhuangFangyi7",
         badge: "✦ Creator",
-        status: "✦ ndas ku mumet",
+        status: "opo tak antem ndase wae yo, ben cah e sadar nek tak cintai",
         avatar: "",
-        bio: "Sek penting sadi",
-        since: "Nov 19, 2026",
-        note: "Catatan pribadi atau ide cepat berikutnya...",
-        activity: "Fokus merapikan profil, galeri media, dan editor konten.",
-        wishlist: "Menyelesaikan bab lanjutan dan menyempurnakan fitur komunitas."
+        bio: "YouTube — @Tugasbrok /// Whatsapp — 0888-0390-4393 /// Roblox — @XcYeet_li",
+        location: "Indonesia, Jawa Tengah",
+        school: "SMK Negeri 5 Sukoharjo",
+        skills: "UI Designer /// Canva Commissioner /// Computer Engineering"
       };
 
       let profile = { ...defaults };
@@ -531,22 +508,25 @@
       function render() {
         $("pName").textContent = profile.name || defaults.name;
         $("heroBadge").textContent = (profile.badge || "CREATOR").replace(/^✦\s*/, "").toUpperCase();
+        $("pHandle").textContent = profile.handle || defaults.handle;
         $("pStatus").textContent = profile.status || defaults.status;
         $("pBio").textContent = profile.bio || defaults.bio;
-        $("pActivity").textContent = profile.activity || defaults.activity;
-        $("pWishlist").textContent = profile.wishlist || defaults.wishlist;
+        $("pLocation").textContent = profile.location || defaults.location;
+        $("pSchool").textContent = profile.school || defaults.school;
+        $("pSkills").textContent = profile.skills || defaults.skills;
 
         const activeAvatar = profile.avatar || DEFAULT_AVATAR;
         $("heroAvatar").src = activeAvatar;
 
         $("inpName").value = profile.name || "";
+        $("inpHandle").value = profile.handle || "";
         $("inpBadge").value = profile.badge || "";
         $("inpStatus").value = profile.status || "";
         $("inpAvatar").value = profile.avatar || "";
         $("inpBio").value = profile.bio || "";
-        $("inpActivity").value = profile.activity || "";
-        $("inpWishlist").value = profile.wishlist || "";
-        $("inpNote").value = profile.note || "";
+        $("inpLocation").value = profile.location || "";
+        $("inpSchool").value = profile.school || "";
+        $("inpSkills").value = profile.skills || "";
       }
 
       $("fileAvatar").addEventListener("change", () => {
@@ -570,17 +550,6 @@
         showToast("Avatar dikembalikan ke bawaan");
       });
 
-      document.querySelectorAll(".subtab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".subtab").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const tab = btn.dataset.tab;
-          $("tabMain").style.display = tab === "main" ? "grid" : "none";
-          $("tabActivity").style.display = tab === "activity" ? "grid" : "none";
-          $("tabWishlist").style.display = tab === "wishlist" ? "grid" : "none";
-        });
-      });
-
       $("toggleEditBtn").addEventListener("click", () => {
         $("editPanel").classList.toggle("open");
       });
@@ -595,12 +564,14 @@
           profile = {
             ...profile,
             name: $("inpName").value.trim() || defaults.name,
+            handle: $("inpHandle").value.trim() || defaults.handle,
             badge: $("inpBadge").value.trim() || defaults.badge,
             status: $("inpStatus").value.trim() || defaults.status,
             avatar: $("inpAvatar").value.trim(),
             bio: $("inpBio").value.trim() || defaults.bio,
-            activity: $("inpActivity").value.trim() || defaults.activity,
-            wishlist: $("inpWishlist").value.trim() || defaults.wishlist
+            location: $("inpLocation").value.trim() || defaults.location,
+            school: $("inpSchool").value.trim() || defaults.school,
+            skills: $("inpSkills").value.trim() || defaults.skills
           };
           if (window.AlcrazhyGitHub) {
             await window.AlcrazhyGitHub.saveProfileData(profile, "Update profil pribadi");
